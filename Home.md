@@ -15,4 +15,6 @@ See https://github.com/LF-Decentralized-Trust-labs/paladin/blob/main/operator/RE
 
 ### Release process
 
-Covers the release steps and pre-release testing
+See [this page in the wiki](https://github.com/LF-Decentralized-Trust-labs/paladin/wiki/Release-Process)
+
+It covers the release steps and pre-release testing to be carried out.
