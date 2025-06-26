@@ -5,6 +5,7 @@ Before releasing:
 1. Ensure that `gradle e2e` is passing
    - Currently the only workflow that automatically runs the `e2e` is the [helm charts build](https://github.com/LF-Decentralized-Trust-labs/paladin/actions/workflows/release-charts.yaml)
    - Ensure it passes cleanly on `main` before cutting the release
+2. TBC - what other pre-release testing should be completed?
 
 ## Release steps
 - **[Release Orchestrator](workflows/release.yaml):**  
