@@ -1,3 +1,12 @@
+## Pre-release testing
+
+Before releasing:
+
+1. Ensure that `gradle e2e` is passing
+   - Currently the only workflow that automatically runs the `e2e` is the [helm charts build](https://github.com/LF-Decentralized-Trust-labs/paladin/actions/workflows/release-charts.yaml)
+   - Ensure it passes cleanly on `main` before cutting the release
+
+## Release steps
 - **[Release Orchestrator](workflows/release.yaml):**  
   Triggered by a version tag (e.g., `v1.2.3`), this workflow coordinates all release activities:
   - **[Release Docker Images](workflows/release-images.yaml):**  
