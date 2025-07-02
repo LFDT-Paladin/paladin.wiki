@@ -1,41 +1,119 @@
-## Pre-release testing
+# Release Guide
 
-Before releasing:
+This guide explains how to release Paladin and what happens during the release process.
 
-1. Ensure that `gradle e2e` is passing
-   - Currently the only workflow that automatically runs the `e2e` is the [helm charts build](https://github.com/LF-Decentralized-Trust-labs/paladin/actions/workflows/release-charts.yaml)
-   - Ensure it passes cleanly on `main` before cutting the release
-2. TBC - what other pre-release testing should be completed?
+## Quick Release Guide
 
-## Release steps
-- **[Release Orchestrator](workflows/release.yaml):**  
-  Triggered by a version tag (e.g., `v1.2.3`), this workflow coordinates all release activities:
-  - **[Release Docker Images](workflows/release-images.yaml):**  
-    Builds and **publishes Docker images** tagged with the release version (e.g., `v1.2.3`) and `latest`.
-    - **Registries:** 
-      - `ghcr.io/<repository-owner>`.
-      - `docker.io/<repository-owner>`.
-    > `latest` is configurable 
-  - **[Release Helm Chart](workflows/release-charts.yaml):**
-    Packages and **publishes Helm charts** to the chart repository tagged with the release version (e.g., `v1.2.3`) and `latest`.
-    > `latest` is configurable 
-  - **[Release TypeScript SDK](workflows/release-typescript-sdk.yaml):**  
-    Updates and **publishes the TypeScript SDK** to its registry:
-    - **Version:** Defined in [package.json](../sdk/typescript/package.json).
+### How to Release
 
-### Releasing Options: 
-1. **Automatic:** Push a Git tag in the format `vX.Y.Z` (e.g., `v1.2.3`), and the workflows handle the release, marking it as the latest.
-2. **Manual:** Trigger the [release workflow](https://github.com/LF-Decentralized-Trust-labs/paladin/actions/workflows/release.yaml) via the GitHub Actions interface, specifying the version and selecting the "latest" option if needed.
+> Paladin is in pre-release development and follows a simplified versioning strategy: `v0.X.0` (only minor version bumps)
 
+### Manual Release
 
-## Manual Actions 🛠️
-Workflows can also be triggered manually when needed. Available options include:
+If you need to trigger a release manually:
 
-- **[Release Orchestrator](workflows/release.yaml)**
-- **[Release Docker Images](workflows/release-images.yaml)**
-- **[Release Helm Chart](workflows/release-charts.yaml)**
-- **[Release TypeScript SDK](workflows/release-typescript-sdk.yaml)**
-- **[Build Helm Chart](workflows/build-chart.yaml)**
-- **[Build Docker Images](workflows/build-image.yaml)**  
-- **[Cross-Platform Docker Image Build](workflows/cross-build-images.yaml)**  
- 
+1. Go to [GitHub Actions Release Workflow](https://github.com/LF-Decentralized-Trust-labs/paladin/actions/workflows/release.yaml)
+2. Click "Run workflow"
+3. Enter the version tag (e.g., `v0.X.0`)
+4. Choose whether to mark as latest
+5. Click "Run workflow"
+
+### Command line
+
+Create and push a version tag:
+```bash
+git tag v0.X.0
+git push origin v0.X.0
+```
+
+> The release will be the latest if the tag is higher than the latest tag.
+
+## What Happens During Release
+
+When you push a version tag, the following automated process begins:
+
+### 1. Release Orchestrator (`release.yaml`)
+The main release workflow coordinates all release activities and ensures everything happens in the correct order.
+
+### 2. Docker Images (`release-images.yaml`)
+- **Builds** cross-platform Docker images for `linux/amd64` and `linux/arm64`
+- **Publishes** to multiple registries:
+  - `ghcr.io/lf-decentralized-trust-labs/paladin`
+  - `ghcr.io/lf-decentralized-trust-labs/paladin-operator`
+  - `docker.io/lfdecentralizedtrust/paladin`
+  - `docker.io/lfdecentralizedtrust/paladin-operator`
+- **Tags** images with both the version (e.g., `v1.2.3`) and `latest`
+
+### 3. Helm Charts (`release-charts.yaml`)
+- **Builds** and validates Helm chart templates
+- **Runs comprehensive E2E tests** using the release images:
+  - Deploys Paladin operator and core components
+  - Tests all example applications (swap, bond, zeto, privacy-storage, etc.)
+  - Validates the complete deployment pipeline
+  - **All tests must pass before the chart is published**
+- **Publishes** charts to GitHub Pages helm repository
+- **Creates** deployment artifacts (basenet.yaml, devnet.yaml, etc.)
+
+### 4. TypeScript SDK (`release-typescript-sdk.yaml`)
+- **Updates** package version to match release tag
+- **Builds** and validates the SDK
+- **Publishes** to npm as `@lfdecentralizedtrust/paladin-sdk`
+
+### 5. Solidity Contracts (`release-solidity-contracts.yaml`)
+- **Compiles** all smart contracts
+- **Packages** ABIs and deployment artifacts
+- **Attaches** to GitHub release
+
+### 6. GitHub Release
+- **Creates** a GitHub release with the version tag
+- **Attaches** all artifacts (Helm charts, contract ABIs)
+- **Generates** release notes automatically
+- **Marks** as latest release (if configured)
+
+## Testing During Release
+
+**All necessary testing happens automatically during the release process:**
+
+### Core Code Tests
+- Unit tests, integration tests, and component tests run as part of the build process
+- These ensure the codebase is stable and functional
+
+### E2E Tests
+- Comprehensive end-to-end tests run in the Helm chart release workflow
+- Tests the complete deployment pipeline using the actual release images
+- Validates all example applications work correctly
+
+### What Gets Tested
+- ✅ Paladin core functionality
+- ✅ Operator deployment and operation
+- ✅ All example applications (swap, bond, zeto, privacy-storage, etc.)
+- ✅ Helm chart deployment and configuration
+- ✅ Docker image functionality
+
+## Release Artifacts
+
+After a successful release, the following artifacts are available:
+
+* Docker Images:
+  * ghcr:
+    * `ghcr.io/lf-decentralized-trust-labs/paladin:vX.Y.Z`
+    * `ghcr.io/lf-decentralized-trust-labs/paladin-operator:vX.Y.Z`
+  * Dockerhub:
+    * `lfdecentralizedtrust/paladin:vX.Y.Z`
+    * `lfdecentralizedtrust/paladin-operator:vX.Y.Z`
+* Helm Charts
+  * `https://lf-decentralized-trust-labs.github.io/paladin`
+  * `https://lf-decentralized-trust-labs.github.io/paladin-operator-crd`
+* TypeScript SDK
+    `@lfdecentralizedtrust/paladin-sdk@vX.Y.Z`
+* Contract ABIs
+  * Available as attachments in the GitHub release
+  * Can be downloaded and used for smart contract interactions
+
+## Best Practices
+
+1. **Test on main first**: Ensure all tests pass on the main branch before creating a release
+2. **Use semantic versioning**: Follow `vX.Y.Z` format (e.g., `v1.2.3`)
+3. **Review release notes**: Check the auto-generated release notes and update if needed
+4. **Monitor the release**: Watch the GitHub Actions to ensure all steps complete successfully
+5. **Verify artifacts**: After release, verify that all artifacts are accessible and functional
