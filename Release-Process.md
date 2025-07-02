@@ -1,5 +1,3 @@
-# Release Guide
-
 This guide explains how to release Paladin and what happens during the release process.
 
 ## Quick Release Guide
