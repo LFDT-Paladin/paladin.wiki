@@ -18,24 +18,23 @@ If you need to trigger a release manually:
 4. Choose whether to mark as latest
 5. Click "Run workflow"
 
-### Command line
+### CMD
 
 Create and push a version tag:
 ```bash
 git tag v0.X.0
 git push origin v0.X.0
 ```
-
-> The release will be the latest if the tag is higher than the latest tag.
+The release will be latest if the tag is higher than the latest tag.
 
 ## What Happens During Release
 
 When you push a version tag, the following automated process begins:
 
-### 1. Release Orchestrator (`release.yaml`)
+### [Release Orchestrator](https://github.com/LF-Decentralized-Trust-labs/paladin/blob/main/.github/workflows/release.yaml)
 The main release workflow coordinates all release activities and ensures everything happens in the correct order.
 
-### 2. Docker Images (`release-images.yaml`)
+### [Docker Images](https://github.com/LF-Decentralized-Trust-labs/paladin/blob/main/.github/workflows/release-images.yaml)
 - **Builds** cross-platform Docker images for `linux/amd64` and `linux/arm64`
 - **Publishes** to multiple registries:
   - `ghcr.io/lf-decentralized-trust-labs/paladin`
@@ -44,7 +43,7 @@ The main release workflow coordinates all release activities and ensures everyth
   - `docker.io/lfdecentralizedtrust/paladin-operator`
 - **Tags** images with both the version (e.g., `v1.2.3`) and `latest`
 
-### 3. Helm Charts (`release-charts.yaml`)
+### [Helm Charts](https://github.com/LF-Decentralized-Trust-labs/paladin/blob/main/.github/workflows/release-charts.yaml)
 - **Builds** and validates Helm chart templates
 - **Runs comprehensive E2E tests** using the release images:
   - Deploys Paladin operator and core components
@@ -54,17 +53,17 @@ The main release workflow coordinates all release activities and ensures everyth
 - **Publishes** charts to GitHub Pages helm repository
 - **Creates** deployment artifacts (basenet.yaml, devnet.yaml, etc.)
 
-### 4. TypeScript SDK (`release-typescript-sdk.yaml`)
+### [TypeScript SDK](https://github.com/LF-Decentralized-Trust-labs/paladin/blob/main/.github/workflows/release-typescript-sdk.yaml)
 - **Updates** package version to match release tag
 - **Builds** and validates the SDK
 - **Publishes** to npm as `@lfdecentralizedtrust/paladin-sdk`
 
-### 5. Solidity Contracts (`release-solidity-contracts.yaml`)
+### [Solidity Contracts](https://github.com/LF-Decentralized-Trust-labs/paladin/blob/main/.github/workflows/release-solidity-contracts.yaml)
 - **Compiles** all smart contracts
 - **Packages** ABIs and deployment artifacts
 - **Attaches** to GitHub release
 
-### 6. GitHub Release
+### [GitHub Release](https://github.com/LF-Decentralized-Trust-labs/paladin/blob/main/.github/workflows/release.yaml)
 - **Creates** a GitHub release with the version tag
 - **Attaches** all artifacts (Helm charts, contract ABIs)
 - **Generates** release notes automatically
@@ -82,6 +81,13 @@ The main release workflow coordinates all release activities and ensures everyth
 - Comprehensive end-to-end tests run in the Helm chart release workflow
 - Tests the complete deployment pipeline using the actual release images
 - Validates all example applications work correctly
+
+### Local E2E Testing
+If you want to test locally before releasing:
+```bash
+./gradlew e2e
+```
+This runs the same comprehensive E2E test suite that runs during the release process.
 
 ### What Gets Tested
 - ✅ Paladin core functionality
