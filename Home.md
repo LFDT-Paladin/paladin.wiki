@@ -6,7 +6,7 @@ See https://lfdt-paladin.github.io/paladin/head/
 
 ### Development process
 
-See https://lfdt-paladin.github.io/paladin/blob/main/operator/README.md
+See https://github.com/LFDT-Paladin/paladin/blob/main/operator/README.md
 
 ### Discord channels
 
@@ -15,6 +15,6 @@ See https://lfdt-paladin.github.io/paladin/blob/main/operator/README.md
 
 ### Release process
 
-See [this page in the wiki](https://lfdt-paladin.github.io/paladin/wiki/Release-Process)
+See [this page in the wiki](https://github.com/LFDT-Paladin/paladin/wiki#release-process)
 
 It covers the release steps and pre-release testing to be carried out.
