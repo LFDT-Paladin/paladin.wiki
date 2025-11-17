@@ -2,11 +2,11 @@
 
 ### Hosted docs
 
-See https://lf-decentralized-trust-labs.github.io/paladin/head/
+See https://lfdt-paladin.github.io/paladin/head/
 
 ### Development process
 
-See https://github.com/LF-Decentralized-Trust-labs/paladin/blob/main/operator/README.md
+See https://github.com/lfdt-paladin.github.io/paladin/blob/main/operator/README.md
 
 ### Discord channels
 
@@ -15,6 +15,6 @@ See https://github.com/LF-Decentralized-Trust-labs/paladin/blob/main/operator/RE
 
 ### Release process
 
-See [this page in the wiki](https://github.com/LF-Decentralized-Trust-labs/paladin/wiki/Release-Process)
+See [this page in the wiki](https://github.com/lfdt-paladin.github.io/paladin/wiki/Release-Process)
 
 It covers the release steps and pre-release testing to be carried out.
