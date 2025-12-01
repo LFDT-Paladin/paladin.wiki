@@ -11,3 +11,4 @@ Agenda:
 1. Welcome to the Paladin community calls
 2. Update on Paladin V1 progress
 3. Progress on the new private transaction sequencer engine
+4. Any other business
