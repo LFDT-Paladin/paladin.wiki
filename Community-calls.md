@@ -3,3 +3,7 @@ Paladin runs monthly community calls to discuss all aspects of development progr
 Calls take place at 11am EST/4pm UK GMT on a Tuesday.
 
 You can subscribe to the [LFDT calendar here](https://zoom-lfx.platform.linuxfoundation.org/meeting/97905575515?password=d6aeb776-a28e-4dd8-945a-16e521c8aedd)
+
+## Meeting Tuesday 2nd December 2025
+
+Agenda: TBC
