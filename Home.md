@@ -18,5 +18,3 @@ See https://github.com/LFDT-Paladin/paladin/blob/main/operator/README.md
 See [this page in the wiki](https://github.com/LFDT-Paladin/paladin/wiki#release-process)
 
 It covers the release steps and pre-release testing to be carried out.
-
-### Community calls
