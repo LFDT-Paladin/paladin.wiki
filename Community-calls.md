@@ -6,8 +6,6 @@ You can subscribe to the [LFDT calendar here](https://zoom-lfx.platform.linuxfou
 
 ## Meeting Tuesday 2nd December 2025
 
-Agenda:
-
 1. Welcome to the Paladin community calls
 2. Update on Paladin V1 progress
 3. Progress on the new private transaction sequencer engine
