@@ -12,3 +12,10 @@ Agenda:
 2. Update on Paladin V1 progress
 3. Progress on the new private transaction sequencer engine
 4. Any other business
+
+## Meeting Tuesday 13th Jan 2026
+
+1. Update on V1 development work
+2. Overview of sequencer activity distribution (+ possible demo)
+3. Summary of other specific V1 PRs
+4. Any other business
