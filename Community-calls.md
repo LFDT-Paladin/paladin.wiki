@@ -17,3 +17,10 @@ You can subscribe to the [LFDT calendar here](https://zoom-lfx.platform.linuxfou
 2. Overview of sequencer activity distribution (+ possible demo)
 3. Summary of other specific V1 PRs
 4. Any other business
+
+## Meeting Tuesday 3rd Feb 2026
+
+1. Update on V1 development work
+2. Overview of TX re-assembly
+3. Overview of new state machine package
+4. Any other business
