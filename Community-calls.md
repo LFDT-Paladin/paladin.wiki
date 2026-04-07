@@ -29,4 +29,5 @@ You can subscribe to the [LFDT calendar here](https://zoom-lfx.platform.linuxfou
 
 1. Progress towards V1 Beta release
 2. Main areas of ongoing development & overview of current V1 project board
+3. [Java SDK mentoring project](https://github.com/LF-Decentralized-Trust-Mentorships/mentorship-program/issues/64)
 3. Any other business
