@@ -24,3 +24,9 @@ You can subscribe to the [LFDT calendar here](https://zoom-lfx.platform.linuxfou
 2. Overview of TX re-assembly
 3. Overview of new state machine package
 4. Any other business
+
+## Meeting Tuesday 7th April 2026
+
+1. Progress towards V1 Beta release
+2. Main areas of ongoing development & overview of current V1 project board
+3. Any other business
