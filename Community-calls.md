@@ -31,3 +31,12 @@ You can subscribe to the [LFDT calendar here](https://zoom-lfx.platform.linuxfou
 2. Main areas of ongoing development & overview of current V1 project board
 3. [Java SDK mentoring project](https://github.com/LF-Decentralized-Trust-Mentorships/mentorship-program/issues/64)
 3. Any other business
+
+## Meeting Tuesday 5th May 2026
+
+1. Plans for a first V1 release candidate
+2. Rebasing of `v1-develop` -> `main`
+3. New features delivered to `main` since previous call
+4. [Java SDK mentoring project](https://github.com/LF-Decentralized-Trust-Mentorships/mentorship-program/issues/64)
+5. Update on the board
+6. Any other business
