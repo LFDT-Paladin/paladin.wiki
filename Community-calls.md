@@ -40,3 +40,13 @@ You can subscribe to the [LFDT calendar here](https://zoom-lfx.platform.linuxfou
 4. [Java SDK mentoring project](https://github.com/LF-Decentralized-Trust-Mentorships/mentorship-program/issues/64)
 5. Update on the board
 6. Any other business
+
+## Meeting Tuesday 2nd June 2026
+
+Agenda:
+
+1. Last month of work before the planned V1.0 release
+   - Quick summary of outstanding items on the GH board
+2. Plan for testing releases
+   - Overview of the new GH action for running integration tests
+3. Any other business
