@@ -43,6 +43,10 @@ You can subscribe to the [LFDT calendar here](https://zoom-lfx.platform.linuxfou
 
 ## Meeting Tuesday 2nd June 2026
 
+Details:
+ - [Anti-trust policy](https://www.linuxfoundation.org/legal/antitrust-policy)
+ - Please remember all community calls are recorded so please mute when not speaking
+
 Agenda:
 
 1. Last month of work before the planned V1.0 release
