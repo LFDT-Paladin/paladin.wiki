@@ -49,4 +49,6 @@ Agenda:
    - Quick summary of outstanding items on the GH board
 2. Plan for testing releases
    - Overview of the new GH action for running integration tests
-3. Any other business
+3. Update on the Java SDK mentoring project
+   - Candidate selected, project starts on Monday 15th of June
+4. Any other business
