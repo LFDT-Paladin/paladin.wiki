@@ -56,3 +56,19 @@ Agenda:
 3. Update on the Java SDK mentoring project
    - Candidate selected, project starts on Monday 15th of June
 4. Any other business
+
+## Meeting Tuesday 7th July 2026
+
+Details:
+ - [Anti-trust policy](https://www.linuxfoundation.org/legal/antitrust-policy)
+ - Please remember all community calls are recorded so please mute when not speaking
+
+Agenda:
+
+1. V1.0 released!
+   - Summary
+   - What's next
+2. Java SDK mentorship programme update
+3. Attendance at the LFDT Privacy Workshop last week (1st/2nd July)
+4. Performance work
+5. Moving the Wiki to GH pages
