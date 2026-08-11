@@ -72,3 +72,15 @@ Agenda:
 3. Attendance at the LFDT Privacy Workshop last week (1st/2nd July)
 4. Performance work
 5. Moving the Wiki to GH pages
+
+## Meeting Tuesday 11th August 2026
+
+Details:
+ - [Anti-trust policy](https://www.linuxfoundation.org/legal/antitrust-policy)
+ - Please remember all community calls are recorded so please mute when not speaking
+
+Agenda:
+
+1. Update on the Java SDK mentorship programme from Divyam
+2. Performance testing of Paladin and a possible V1.1 in the near future to wrap up a number of tidy-up items since the V1 release
+3. New Paladin Railgun repo/plugin with demo/PoC implementation
