@@ -84,3 +84,5 @@ Agenda:
 1. Update on the Java SDK mentorship programme from Divyam
 2. Performance testing of Paladin and a possible V1.1 in the near future to wrap up a number of tidy-up items since the V1 release
 3. New Paladin Railgun repo/plugin with demo/PoC implementation
+
+## Future community calls will be tracked by issues tagged with the `communitycall` label (see https://github.com/LFDT-Paladin/governance/issues?q=is%3Aissue%20label%3Acommunitycall)
